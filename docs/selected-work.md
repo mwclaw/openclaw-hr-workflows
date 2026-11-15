@@ -8,13 +8,13 @@ Every item uses synthetic data or reusable operating patterns. Evidence labels d
 
 **Evidence label: Current MVP**
 
-Demonstrates a bounded path from source material to an HR-owned review decision:
+Documents a bounded path from source material to an HR-owned review decision, using worked synthetic examples and a refusal-test specification:
 
 - separates law or regulation, written policy, and operating practice
 - preserves citations and missing facts
-- exercises a refusal path
-- records human approval points
-- leaves a reconstructable audit receipt
+- defines a refusal path
+- names human approval points
+- provides a review-receipt structure
 
 [Inspect the evidence packet](../examples/accountable-compliance-workflow-evidence.md) · [Read the use case](../use-cases/compliance-command-center.md)
 

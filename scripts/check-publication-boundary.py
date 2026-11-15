@@ -33,6 +33,7 @@ ALLOWED_ROOT_DIRECTORIES = {
 
 BLOCKED_PATH_PARTS = {
     ".env",
+    "__pycache__",
     "backup",
     "backups",
     "credentials",
@@ -49,6 +50,8 @@ BLOCKED_SUFFIXES = {
     ".log",
     ".p12",
     ".pem",
+    ".pyc",
+    ".pyo",
     ".sqlite",
     ".sqlite3",
     ".tar",
@@ -70,7 +73,8 @@ TEXT_SUFFIXES = {
 
 CONTENT_RULES = {
     "macOS home path": re.compile(r"/Users/[A-Za-z0-9._-]+/"),
-    "Windows home path": re.compile(r"[A-Za-z]:\\\\Users\\\\[^\\\\\s]+"),
+    "Windows home path": re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s<>]+"),
+    "Linux home path": re.compile(r"""(?:^|[\s`"'(<:=])/(?:home)/[A-Za-z0-9._-]+/"""),
     "private SSH key": re.compile(r"-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----"),
     "GitHub access token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
     "OpenAI-style secret": re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b"),
