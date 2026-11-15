@@ -21,6 +21,9 @@ jobs:
       - name: Enforce public path and semantic boundary
         run: python3 scripts/check-publication-boundary.py
 
+      - name: Check public boundary regressions
+        run: python3 scripts/test_publication_boundary.py
+
       - name: Check repository structure and Markdown links
         run: python3 scripts/check-repository-structure.py
 
