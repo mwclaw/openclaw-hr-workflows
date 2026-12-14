@@ -1,82 +1,49 @@
-# OpenClaw HR
+# OpenClaw HR workflows
 
-Practical workflow patterns for using OpenClaw in HR.
+A team made twice as many corrections as the team on the other shift. Should the manager schedule more training?
 
-Built by [Mike Winkler](https://mikewinkleradvisory.com/about), an HR advisor building auditable AI-assisted HR workflows, with 16 years in HR, including 10 as an HRBP. These public materials show workflow design, failure tests, and human-review boundaries; they do not represent production client outcomes.
+In [this example](skills/hr-decision-challenge/example.md), the team also handled four times as many cases. The correction rate changes the conversation. The next question is which errors training could actually prevent.
 
-## Start here
+[Mike Winkler](https://mikewinkleradvisory.com/about) built this collection for HR practitioners. Each example uses fictional material. You can try one by pasting its question and evidence into a fresh conversation with the matching skill, then comparing the result with the worked answer.
 
-1. [Selected Work](docs/selected-work.md) — six concrete projects with evidence labels and direct inspection paths
-2. [Accountable Compliance Workflow Evidence Packet](examples/accountable-compliance-workflow-evidence.md) — inspect a synthetic case, a refusal-test specification, human approval points, and the review-receipt structure
-3. [HR Decision Packet](skills/hr-decision-packet/) — try the released workflow for evidence-backed, human-owned people decisions; see [platform packaging](skills/hr-decision-packet/PLATFORMS.md) for ClawHub, ChatGPT, and Claude
-4. [Evaluated HRBP Retrieval Benchmark](benchmarks/hrbp-retrieval/) — inspect a reproducible baseline and its documented failures
+## Pick the job you need to do
+
+| When you need to… | Use this skill | See an example |
+|---|---|---|
+| Check a claim when the official link fails | [HR Source Verification](skills/hr-source-verification/SKILL.md) | [A disputed posting date](skills/hr-source-verification/example.md) |
+| Compare a handbook with what employees hear | [Employee Handbook Policy Review](skills/employee-handbook-policy-review/SKILL.md) | [Two ways to submit a claim](skills/employee-handbook-policy-review/example.md) |
+| Prepare one decision for a human owner | [HR Decision Packet](skills/hr-decision-packet/) | [A request for team support](skills/hr-decision-packet/examples/synthetic-output.md) |
+| Test a recommendation before acting | [HR Decision Challenge](skills/hr-decision-challenge/SKILL.md) | [Training and correction rates](skills/hr-decision-challenge/example.md) |
+| Check whether an approved change reached everyone | [HR Implementation Tracker](skills/hr-implementation-tracker/SKILL.md) | [An outdated field guide](skills/hr-implementation-tracker/example.md) |
+| Investigate an automation that timed out | [AI Workflow Reliability Review](skills/ai-workflow-reliability-review/SKILL.md) | [One report, two attempts](skills/ai-workflow-reliability-review/example.md) |
+| Summarize the decisions due this week | [HRBP Weekly Decision Brief](skills/hrbp-weekly-decision-brief/SKILL.md) | [Weekly brief](skills/hrbp-weekly-decision-brief/examples/synthetic-brief.md) |
+| Edit a draft while preserving the writer’s meaning | [Anti AI Slop Writing Gate](skills/anti-ai-slop-writing-gate/SKILL.md) | [Editing exercises](skills/anti-ai-slop-writing-gate/references/evals.md) |
+
+## Inspect the evidence
+
+[Follow a fictional compliance case](examples/accountable-compliance-workflow-evidence.md) from the first source through human review. For a reproducible check, run the [25-question retrieval benchmark](benchmarks/hrbp-retrieval/) and inspect its [misses](benchmarks/hrbp-retrieval/FAILURE-LEDGER.md). It measures whether a passage was retrieved. A reviewer still has to assess the answer.
+
+[Selected projects](docs/selected-work.md) · [Download the HR Decision Packet for Claude](https://github.com/mwclaw/openclaw-hr-workflows/releases/tag/hr-decision-packet-v1.2.0) · [Compare editions](skills/hr-decision-packet/PLATFORMS.md) · [ClawHub catalog](https://clawhub.ai/mwclaw)
+
+## Before using a workflow
+
+Use fictional information for practice. Keep workplace records inside systems approved for the work. These examples support review and cannot certify compliance, provide legal advice or authorize an employment decision. Keep consequential decisions with qualified human reviewers.
 
 [Printable AI in HR Workflow Review Worksheet](https://mikewinkleradvisory.com/resources/ai-in-hr-workflow-review) · [HR Mission Control case study](https://mikewinkleradvisory.com/work/hr-mission-control) · [Mike Winkler Advisory](https://mikewinkleradvisory.com)
 
-## Important disclaimer
+## What the labels mean
 
-This repository is informational only.
+| Label | Scope |
+|---|---|
+| Current MVP | A workflow in the HR Mission Control prototype |
+| Prototype | A design or demonstration awaiting production validation |
+| Synthetic benchmark | A test on fictional material. Results apply to that exercise only. |
+| Future research | A possible addition to HR Mission Control |
+| Adjacent research | Related work outside the current product |
 
-It is not legal advice.
-It is not a production-ready compliance framework.
-It is not intended for autonomous employment decisions.
-It does not treat employee handbooks as executable law or certify that a policy is compliant.
+## Browse the collection
 
-Any sensitive use case involving discipline, termination, pay, leave, accommodations, investigations, protected-class issues, or legal exposure should require human HR and, where appropriate, legal review.
-
-Handbook and policy workflows should preserve three separate layers: applicable law/regulation, written company policy, and actual operating practice. The useful work is spotting tension between those layers, not pretending AI can own the interpretation.
-
-## Professional case study
-
-This repository documents selected public artifacts from a broader HR applied-AI project built by an HR practitioner.
-
-The work demonstrates how I:
-
-- translate real HR operating problems into bounded AI workflows
-- design human approval, citation, privacy, and auditability controls
-- separate legal information, company policy, and operating practice
-- turn early concepts into reusable patterns, runbooks, and demonstrations
-- define where automation must stop and qualified human judgment must begin
-
-Only non-sensitive patterns and synthetic examples belong here. Product internals, private data, proprietary implementation details, and commercial research are intentionally excluded.
-
-The clearest current-MVP example is the [Compliance Command Center](use-cases/compliance-command-center.md). The public evidence packet documents workflow design, worked synthetic examples, and a refusal-test specification. It does not establish production accuracy or legal reliability.
-
-## Evidence labels
-
-Public artifacts use these labels so design work is not confused with production capability:
-
-- **Current MVP** — part of the compliance-first HR Mission Control (HRMC) prototype scope
-- **Prototype** — bounded design or demonstration, not production-validated
-- **Synthetic benchmark** — executable evaluation on a fictional corpus; results do not establish production accuracy
-- **Future research** — a possible later HRMC capability
-- **Adjacent research** — related professional work, not a current HRMC feature
-
-## Design principles
-
-- auditable
-- human-in-the-loop
-- privacy-aware
-- useful before impressive
-- bounded rather than autonomous
-
-## Current contents
-
-- [Patterns](patterns/) — reusable workflow designs, controls, and judgment boundaries
-- [Use cases](use-cases/) — plain-English operating cases with human-review limits
-- [Examples](examples/) — synthetic worked artifacts and evidence packets
-- [Runbooks](runbooks/) — repeatable operating checklists
-- [Templates](templates/) — reusable packet and case-file structures
-- [Benchmarks](benchmarks/) — reproducible evaluations and documented failures
-- [Public skills](skills/) — HR Decision Packet, weekly HRBP briefs, and optional writing review
-- [Thesis](docs/openclaw-in-hr-thesis.md) — the operating argument behind this work
-- [Selected Work](docs/selected-work.md) — a portfolio-oriented inspection path through the strongest public artifacts
-
-## Usage boundary
-
-These materials are best treated as early patterns and design notes. They should not be treated as a substitute for legal review, information security review, privacy review, or production implementation standards.
-
-Use synthetic data in public examples and demos. Any prototype policy draft remains subject to qualified human and legal review.
+[Patterns](patterns/) · [Use cases](use-cases/) · [Examples](examples/) · [Templates](templates/) · [Skills](skills/) · [Runbooks](runbooks/) · [Benchmarks](benchmarks/)
 
 ## Reviewing changes
 
